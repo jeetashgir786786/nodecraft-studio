@@ -1,0 +1,5 @@
+{ "name": "nodecraft-studio", "private": true, "type": "module",
+  "scripts": {
+    "pages": "node build.mjs",
+    "scripts": "esbuild js/board-entry.js --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=../assets/js/board.js && esbuild js/main.js --bundle --minify --format=iife --target=es2020 --legal-comments=none --outfile=../assets/js/main.js" },
+  "devDependencies": { "three": "0.187.0", "gsap": "3.15.1", "esbuild": "0.28.2" } }
