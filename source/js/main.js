@@ -36,8 +36,8 @@ if (host) {
   const still = () => { const i = new Image(); i.src = 'assets/img/board.webp'; i.alt = ''; host.append(i); };
   if (!b) still();
   else {
-    const s = b.state; const place = () => { const a = innerWidth / innerHeight; if (small.matches) { s.hx = 0.15; s.hy = -2.05; s.hs = Math.min(0.62, a * 0.92); s.sx = 0; s.sy = 1.5; s.ss = Math.min(0.56, a * 0.8); } else { s.hx = Math.min(3.05, a * 1.64); s.hy = -0.1; s.hs = Math.min(0.82, a * 0.42); s.sx = Math.min(2.3, a * 1.2); s.sy = 0; s.ss = Math.min(0.72, a * 0.4); } };
-    let k = 0; const mix = () => { place(); s.x = s.hx + (s.sx - s.hx) * k; s.y = s.hy + (s.sy - s.hy) * k; s.scale = s.hs + (s.ss - s.hs) * k; if (calm) b.kick(); }; mix(); addEventListener('resize', mix);
+    const s = b.state; const place = () => { const a = innerWidth / innerHeight; if (small.matches) { const acts = $('.acts'), H = innerHeight, below = (e) => (e && !e.classList.contains('hero') ? e.offsetTop + below(e.offsetParent) : 0), from = below(acts) + acts.offsetHeight + 4, room = Math.max(0, H - from), fit = Math.min(0.8, ((room / H) * 6.93) / 5.5, (6.93 * a) / 7.5); s.hx = 0.1; s.hs = fit < 0.24 ? 0.001 : fit; s.hy = ((H / 2 - (from + room / 2)) / H) * 8.3 - 0.24; if (a > 1.35) { s.hx = a * 1.85; s.hy = -0.15; s.hs = Math.min(0.8, a * 0.32); } s.sx = 0; s.sy = 1.5; s.ss = Math.min(0.56, a * 0.8); } else { s.hx = Math.min(3.05, a * 1.64); s.hy = -0.1; s.hs = Math.min(0.82, a * 0.42); s.sx = Math.min(2.3, a * 1.2); s.sy = 0; s.ss = Math.min(0.72, a * 0.4); } };
+    let k = 0; const mix = () => { place(); s.x = s.hx + (s.sx - s.hx) * k; s.y = s.hy + (s.sy - s.hy) * k; s.scale = s.hs + (s.ss - s.hs) * k; if (calm) b.kick(); }; mix(); addEventListener('resize', mix); document.fonts?.ready.then(mix);
     if (calm) { s.a = 1; b.still(); } else gsap.to(s, { a: 1, duration: 3.6, ease: 'none', delay: 0.15 });
     const panes = $$('.svc');
     ScrollTrigger.create({ trigger: '.services', start: 'top bottom', end: 'top 25%', scrub: true, onUpdate: (t) => { k = gsap.parseEase('power2.inOut')(t.progress); s.explode = k; mix(); } });

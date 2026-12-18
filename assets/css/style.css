@@ -236,8 +236,9 @@ aside dl div{display:grid;grid-template-columns:9.5em 1fr;gap:14px;padding:11px 
  #nav.open{transform:none;visibility:visible;transition:transform .5s var(--e)}
  #nav a{font-size:1.7rem;font-weight:700;width:fit-content}
  .top{gap:10px}.top .btn{display:none}
- .hero{align-items:flex-start;padding-top:108px}.hero .lede{margin:18px 0 22px;font-size:1.06rem}
- h1{font-size:clamp(1.9rem,9.2vw,4.4rem)}
+ .hero .ghost{background:var(--ground)}
+ .hero{align-items:flex-start;padding-top:clamp(84px,13vh,108px)}.hero .lede{margin:18px 0 22px;font-size:1.06rem}
+ h1{font-size:clamp(1.9rem,min(9.2vw,8.4vh),4.4rem)}
  .svc{align-items:flex-end;padding-bottom:22px}
  .pane{background:var(--sheet);border-radius:14px;padding:22px 22px 22px 30px;max-width:34rem;width:100%}.pane::before{left:12px;top:22px;bottom:22px}
  .pane p{font-size:1rem;line-height:1.5}.pane ul{margin:12px 0 14px;gap:3px;font-size:.98rem}.pane h3{margin-bottom:8px}
