@@ -7,7 +7,7 @@ export const site = {
   url: 'https://nodecraftstudio.dev', // change this when you add your own domain (used for share previews)
   description: 'PCB design, embedded firmware (ESP32, STM32) and MATLAB/Simulink simulation services for startups, researchers and students worldwide. Based in Pakistan.',
   // Paste the Cloudflare Web Analytics token here to turn on visitor stats.
-  analytics: '',
+  analytics: '6ac5c01b71da4f30884ca4377ffb8669',
 };
 
 export const founders = {
