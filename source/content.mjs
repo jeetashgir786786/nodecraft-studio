@@ -22,9 +22,24 @@ export const founders = {
   },
 };
 
-// Paste real client reviews here and the section appears on its own.
-// { quote: 'What the client wrote', who: 'Hardware startup, Germany', project: 'PCB design' }
+// Real client reviews. The section appears on the site as soon as this list has one.
+// Only add what a client wrote and agreed to publish. Leave out any field they did not want shown.
+// {
+//   quote: 'What the client wrote, in their words',
+//   name: 'Their name, or a description such as "Hardware startup founder"',
+//   role: 'Their title',  company: 'Their company',  country: 'Their country',
+//   project: 'What we did, e.g. 4-layer ESP32 board',
+//   cat: 'pcb',          // pcb, matlab, firmware or ai: sets the colour
+//   link: 'https://...', // optional, their LinkedIn
+// },
 export const reviews = [];
+
+// Layout test only. Never published: used by  node source/build.mjs --sample-reviews  for a local preview.
+export const sampleReviews = [
+  { quote: 'Sample text. A real review of two or three sentences goes here, in the client\'s own words.', name: 'Sample client', role: 'Title', company: 'Company', country: 'Country', project: 'PCB design', cat: 'pcb' },
+  { quote: 'Sample text. This card shows how a longer review wraps when a client writes a little more about the work, the communication and the result.', name: 'Sample client', role: 'Title', country: 'Country', project: 'MATLAB and Simulink', cat: 'matlab' },
+  { quote: 'Sample text. Short review.', name: 'Sample client', project: 'Embedded firmware', cat: 'firmware' },
+];
 
 export const cats = {
   pcb: { name: 'PCB design', color: 'var(--mask)' },

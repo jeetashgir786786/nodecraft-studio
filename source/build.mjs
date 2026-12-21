@@ -2,7 +2,8 @@
 import { writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, founders, reviews, cats, services, tools, steps, faq, projects } from './content.mjs';
+import { site, founders, reviews as realReviews, sampleReviews, cats, services, tools, steps, faq, projects } from './content.mjs';
+const reviews = process.argv.includes('--sample-reviews') ? sampleReviews : realReviews;
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const wa = (who, text) => `https://wa.me/${founders[who].phone}?text=${encodeURIComponent(text)}`;
@@ -57,7 +58,7 @@ const home = `
 <div class="belt" aria-label="Tools we use"><div class="run">${[0, 1].map((k) => `<ul${k ? ' aria-hidden="true"' : ''}>${tools.map((t) => `<li>${t}</li>`).join('')}</ul>`).join('')}</div></div>
 <section class="process" id="process"><div class="wrap"><h2>How we work</h2><div class="track"><svg class="route" aria-hidden="true"><path class="bed"/><path class="cu"/></svg><ol>${steps.map(([t, d], i) => `<li><span class="via">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol></div></div></section>
 <section class="founders" id="founders"><div class="wrap"><h2>You talk to the people doing the work</h2><div class="two">${Object.entries(founders).map(([k, f]) => `<article><div class="face"><img src="assets/img/${f.img}.webp" alt="${f.name}" loading="lazy"></div><div><h3>${f.name}</h3><p class="role">${f.role}</p><p>${f.bio}</p><p class="ask">${f.ask}</p><p class="fl"><a href="${wa(k, HELLO)}" target="_blank" rel="noopener">WhatsApp ${f.phoneText}</a><a href="${f.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p></div></article>`).join('')}</div></div></section>
-${reviews.length ? `<section class="reviews" id="reviews"><div class="wrap"><h2>What clients said</h2><div class="rv">${reviews.map((r) => `<figure><blockquote>${esc(r.quote)}</blockquote><figcaption>${esc(r.who)}${r.project ? `<span>${esc(r.project)}</span>` : ''}</figcaption></figure>`).join('')}</div></div></section>` : ''}
+${reviews.length ? `<section class="reviews" id="reviews"><div class="wrap"><h2>What clients said</h2><div class="rv">${reviews.map((r) => { const who = r.name || r.who || 'Client', meta = [r.role, r.company].filter(Boolean).join(', '); return `<figure style="--c:${(cats[r.cat] || cats.pcb).color}"><blockquote>${esc(r.quote)}</blockquote><figcaption><strong>${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(who)}</a>` : esc(who)}</strong>${meta ? `<span>${esc(meta)}</span>` : ''}${r.country ? `<span>${esc(r.country)}</span>` : ''}${r.project ? `<span class="rp">${esc(r.project)}</span>` : ''}</figcaption></figure>`; }).join('')}</div></div></section>` : ''}
 <section class="faq" id="faq"><div class="wrap"><h2>Questions people ask first</h2><div class="qs">${faq.map(([q, a]) => `<details><summary>${q}<span class="pm" aria-hidden="true"></span></summary><div><p>${a}</p></div></details>`).join('')}</div></div></section>
 ${contact('')}
 <a class="float" href="#contact" aria-label="Message us on WhatsApp">${waIcon}</a>`;
