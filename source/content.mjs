@@ -3,6 +3,7 @@
 
 export const site = {
   name: 'NodeCraft Studio',
+  email: 'hello@nodecraftstudio.dev', // shown in the contact section; forwards to Jeetash's Gmail through Cloudflare
   url: 'https://nodecraftstudio.dev', // change this when you add your own domain (used for share previews)
   description: 'NodeCraft Studio designs PCBs, writes embedded firmware and builds MATLAB/Simulink models for startups, researchers and students. Founded by Jeetash Gir and Fazal Muhammad.',
 };

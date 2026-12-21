@@ -47,7 +47,7 @@ const contact = (base, text = HELLO, lead) => `<section class="contact" id="cont
 <form class="compose" data-to="${lead || ''}"><fieldset><legend>I need help with</legend>${services.map((s, i) => `<label><input type="radio" name="need" value="${esc(s.title)}" data-who="${s.key === 'matlab' ? 'fazal' : 'jeetash'}"${i === 0 ? ' checked' : ''}><span style="--c:${cats[s.key].color}">${s.title}</span></label>`).join('')}</fieldset>
 <label class="msg"><span>Your project</span><textarea name="msg" rows="3" placeholder="Example: a 2-layer ESP32 board with two relays, needed by March">${text === HELLO ? '' : esc(text)}</textarea></label>
 <div class="send">${Object.entries(founders).map(([k, f]) => `<a class="btn" data-who="${k}" href="${wa(k, text)}" target="_blank" rel="noopener">${waIcon}<span>WhatsApp ${f.name.split(' ')[0]}</span></a>`).join('')}</div></form>
-<p class="alt">Prefer email? ${Object.values(founders).map((f) => `<a href="mailto:${f.email}">${f.email}</a>`).join(' or ')}</p></div></section>`;
+<p class="alt">Prefer email? Write to <a href="mailto:${site.email}">${site.email}</a></p></div></section>`;
 
 const home = `
 <div class="stage"><div class="board" id="board" aria-hidden="true"><noscript><img src="assets/img/board.webp" alt=""></noscript></div>
