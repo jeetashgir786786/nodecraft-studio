@@ -17,7 +17,7 @@ Do not edit the files in `projects/` by hand. The build writes over them.
 2. Choose "uploading an existing file" and drag in everything from this folder, then commit.
    Also add the hidden file `.nojekyll`. If you cannot see it, choose Add file > Create new file and name it `.nojekyll`.
 3. Open Settings > Pages. Under "Branch" pick `main` and `/ (root)`, then Save.
-4. After a minute or two the site is live at `https://<your-username>.github.io/nodecraft-studio/`.
+4. After a minute or two the site is live at `https://<your-username>.github.io/nodecraft-studio/` (this one now uses https://nodecraftstudio.dev).
 
 ## Add your own domain later
 1. Buy the domain, then type it in Settings > Pages > Custom domain. GitHub shows the DNS records to copy to your domain seller.

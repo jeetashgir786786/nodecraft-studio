@@ -3,7 +3,7 @@
 
 export const site = {
   name: 'NodeCraft Studio',
-  url: 'https://jeetashgir786786.github.io/nodecraft-studio', // change this when you add your own domain (used for share previews)
+  url: 'https://nodecraftstudio.dev', // change this when you add your own domain (used for share previews)
   description: 'NodeCraft Studio designs PCBs, writes embedded firmware and builds MATLAB/Simulink models for startups, researchers and students. Founded by Jeetash Gir and Fazal Muhammad.',
 };
 
