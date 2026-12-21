@@ -2,8 +2,7 @@
 import { writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, founders, reviews as realReviews, sampleReviews, cats, services, tools, steps, faq, projects } from './content.mjs';
-const reviews = process.argv.includes('--sample-reviews') ? sampleReviews : realReviews;
+import { site, founders, reviews, cats, services, tools, steps, faq, projects } from './content.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const wa = (who, text) => `https://wa.me/${founders[who].phone}?text=${encodeURIComponent(text)}`;
