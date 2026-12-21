@@ -50,7 +50,7 @@ if (host) {
 
 /* projects: filter, show all, tilt */
 const cards = $$('.card');
-if (cards.length) {
+if (cards.length && $('.filters')) {
   const SPAN = [7, 5, 4, 4, 4, 5, 7, 6, 6], FIRST = 9; let cat = 'all', all = false; const btn = $('#all'), wrap = $('.showall');
   const lay = () => { const vis = cards.filter((c) => cat === 'all' || c.dataset.cat === cat), lim = cat === 'all' && !all ? FIRST : 99, n = Math.min(vis.length, lim); cards.forEach((c) => { c.classList.add('off'); c.classList.remove('s5', 's6', 's7', 's12'); });
     let used = 0; vis.slice(0, lim).forEach((c, i) => { let s = SPAN[i % 9]; if (used % 12 === 0 && i === n - 1) s = 12; else if (i === n - 1) s = 12 - (used % 12); used += s; c.classList.remove('off'); if (s === 8) { s = 7; } if (s !== 4) c.classList.add('s' + s); }); wrap.hidden = lim === 99; };
@@ -96,12 +96,14 @@ if (!calm) $$('.face').forEach((f, i) => gsap.from(f, { clipPath: i ? 'inset(0 1
 if (!calm && $('.contact h2')) gsap.from('.contact h2', { fontStretch: '62%', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 85%', end: 'top 25%', scrub: true } });
 
 /* questions: smooth open and close */
-$$('.faq details').forEach((d) => { const b = $('div', d); $('summary', d).onclick = (e) => { if (calm) return; e.preventDefault(); if (d.open && !d.classList.contains('shut')) { d.classList.add('shut'); gsap.to(b, { height: 0, duration: 0.35, ease: 'power2.inOut', onComplete: () => { d.open = false; d.classList.remove('shut'); gsap.set(b, { clearProps: 'height' }); } }); } else { gsap.killTweensOf(b); d.classList.remove('shut'); d.open = true; gsap.fromTo(b, { height: 0 }, { height: 'auto', duration: 0.45, ease: 'power3.out', clearProps: 'height' }); } }; });
+$$('.qs details').forEach((d) => { const b = $('div', d); $('summary', d).onclick = (e) => { if (calm) return; e.preventDefault(); if (d.open && !d.classList.contains('shut')) { d.classList.add('shut'); gsap.to(b, { height: 0, duration: 0.35, ease: 'power2.inOut', onComplete: () => { d.open = false; d.classList.remove('shut'); gsap.set(b, { clearProps: 'height' }); } }); } else { gsap.killTweensOf(b); d.classList.remove('shut'); d.open = true; gsap.fromTo(b, { height: 0 }, { height: 'auto', duration: 0.45, ease: 'power3.out', clearProps: 'height' }); } }; });
 
 /* contact: build the WhatsApp message */
 const form = $('.compose');
 if (form) { const links = $$('.send a'), up = () => { const r = form.need.value ? $('input[name=need]:checked', form) : null, m = form.msg.value.trim(); const text = `Hello NodeCraft Studio, I need help with ${r.value}.${m ? '\n\n' + m : ''}`; links.forEach((a) => { a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(text); a.classList.toggle('pick', a.dataset.who === r.dataset.who); }); }; form.addEventListener('input', up); form.onsubmit = (e) => e.preventDefault(); up(); }
 
+/* service pages: card reveal and tilt */
+if (cards.length && !$('.filters') && !calm) cards.forEach((c) => { const sh = $('.shot', c); gsap.from(sh, { clipPath: 'inset(0 0 100% 0 round 10px)', duration: 0.9, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: sh, start: 'top 90%' } }); });
 /* project pages: image viewer */
 const z = $('.zoom');
 if (z) { const bs = $$('[data-zoom]'), box = $('.zi', z), cap = $('p', z); let i = 0; const put = () => { const n = $('img,svg', bs[i]).cloneNode(true); n.removeAttribute('loading'); box.replaceChildren(n); cap.textContent = (n.alt || n.getAttribute('aria-label') || '') + (bs.length > 1 ? ` (${i + 1} of ${bs.length})` : ''); if (!calm) gsap.fromTo(n, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.35 }); };

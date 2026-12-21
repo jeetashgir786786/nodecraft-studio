@@ -5,7 +5,9 @@ export const site = {
   name: 'NodeCraft Studio',
   email: 'hello@nodecraftstudio.dev', // shown in the contact section; forwards to Jeetash's Gmail through Cloudflare
   url: 'https://nodecraftstudio.dev', // change this when you add your own domain (used for share previews)
-  description: 'NodeCraft Studio designs PCBs, writes embedded firmware and builds MATLAB/Simulink models for startups, researchers and students. Founded by Jeetash Gir and Fazal Muhammad.',
+  description: 'PCB design, embedded firmware (ESP32, STM32) and MATLAB/Simulink simulation services for startups, researchers and students worldwide. Based in Pakistan.',
+  // Paste the Cloudflare Web Analytics token here to turn on visitor stats.
+  analytics: '',
 };
 
 export const founders = {
@@ -184,4 +186,107 @@ export const projects = [
     outcome: 'A clear picture of the start-up transient, the distorted arc voltage and the power variation that follows.',
     specs: [['Phases', '3'], ['Peak phase current', 'Above 2,000 A'], ['Plotted', 'Current, voltage, V-I loop, power']], tools: ['Simulation', 'Waveform analysis', 'Power quality'],
     images: [['Four plots: phase currents, arc voltages, voltage-current loop and arc power']] },
+];
+
+// Service pages: one page per service, written for the searches clients make.
+// title = browser tab and Google headline (keep under ~60 characters). desc = Google snippet (~150 characters).
+export const servicePages = [
+  {
+    slug: 'pcb-design', key: 'pcb',
+    title: 'PCB Design Services: Schematic to Gerber | NodeCraft Studio',
+    desc: 'Freelance PCB design in KiCad, Altium and EasyEDA: schematic, 2 to multilayer layout, 3D model, Gerbers, BOM and pick-and-place ready for JLCPCB.',
+    h1: 'PCB design services, from schematic to fab files',
+    lede: 'We design circuit boards for startups, researchers and students: schematic, layout, 3D model and the files a factory needs to build them.',
+    intro: [
+      'Most boards we design start as a sketch, a breadboard or a list of parts. We turn that into a schematic you can read, a layout that passes design-rule checks, and a 3D model you can fit into your enclosure before anything is ordered.',
+      'We work in KiCad, Altium Designer and EasyEDA, and we prepare outputs for manufacturers such as JLCPCB and PCBWay, including assembly files when you want the parts soldered for you.',
+    ],
+    builds: [
+      ['Microcontroller boards', 'ESP32, ESP32-S3, ESP32-C3, STM32 and Arduino-based boards with USB-C, programming headers and clean power.'],
+      ['Wireless and IoT boards', 'Wi-Fi, Bluetooth, 4G LTE and 2.4 GHz radios, with the antenna area kept clear of copper.'],
+      ['Motor and power boards', 'Motor drivers, relay boards, buck converters and battery charging, with track widths sized for the current.'],
+      ['Compact and multilayer boards', '4-layer and denser boards, fine-pitch parts, and boards that have to fit an existing enclosure.'],
+      ['Design review and repair', 'A second pair of eyes on your schematic or layout, with problems ranked by how much they matter.'],
+    ],
+    get: ['Schematic as PDF and source files', 'Routed layout that passes DRC', '3D model (STEP) of the finished board', 'Gerber and drill files', 'Bill of materials and pick-and-place file', 'Notes for ordering from your manufacturer'],
+    faq: [
+      ['Which software do you use for PCB design?', 'KiCad, Altium Designer or EasyEDA. We usually work in the tool you already use, so you can edit the design later.'],
+      ['How many layers can you design?', 'Most of our boards are 2 or 4 layers. We plan the stack-up with you when a design needs more.'],
+      ['Can you get the board made and assembled?', 'We prepare files ready for manufacturers such as JLCPCB and PCBWay and guide you through the order. You pay the manufacturer directly.'],
+      ['How do I get a price for my PCB?', 'Send a description of what the board must do, a rough parts list or sketch, and your deadline on WhatsApp or by email. We reply with questions, then a written price and date.'],
+    ],
+  },
+  {
+    slug: 'matlab-simulink', key: 'matlab',
+    title: 'MATLAB & Simulink Simulation Services | NodeCraft Studio',
+    desc: 'MATLAB/Simulink models for solar PV, battery storage, inverters, converters, motor drives and power systems, with plots and explanations for research and FYPs.',
+    h1: 'MATLAB and Simulink simulation services',
+    lede: 'We build Simulink models of power electronics, renewable energy, motor drives and control systems, and we explain every result so you can defend it.',
+    intro: [
+      'A good model answers a question: will this converter hold its voltage, how big should this battery be, does this controller stay stable? We start from that question, build the model in MATLAB, Simulink and Simscape, and show the answer in clear plots.',
+      'We work with engineers, researchers and students. For university work we build the model with you and explain it, so you understand what you present.',
+    ],
+    builds: [
+      ['Solar PV and MPPT', 'PV arrays, MPPT algorithms such as P&O and incremental conductance, and grid-connected or standalone systems.'],
+      ['Battery storage and microgrids', 'BESS sizing and control, energy management, hybrid PV, wind and diesel microgrids, and EV charging.'],
+      ['Power electronics', 'Boost, buck and high-gain DC-DC converters, PFC rectifiers, and two- and three-level inverters.'],
+      ['Motor drives and machines', 'Field-oriented control, DFIG and induction machines, BLDC and PMSM drives.'],
+      ['Power systems and control', 'IEEE bus systems, grid-forming inverters, fault and stability studies, PID, fuzzy and model predictive control.'],
+    ],
+    get: ['Working Simulink model and MATLAB scripts', 'Plots of every result you need', 'Notes on how the model works', 'Parameter values with their sources', 'Fixes for solver and convergence errors', 'Help with the report section, if you ask'],
+    faq: [
+      ['Which MATLAB version do you use?', 'Recent MATLAB and Simulink releases. Tell us your version before we start and we save the model so it opens on your computer.'],
+      ['Can you fix my existing Simulink model?', 'Yes. Send the model and describe what goes wrong. Solver errors, unstable control loops and unrealistic results are common problems we fix.'],
+      ['Do you help with final-year projects and theses?', 'Yes. We build and explain the model with you. Please follow your university\'s rules on outside help.'],
+      ['Can you reproduce the results of a research paper?', 'Often, yes. Send the paper, and we tell you which results can be reproduced from the information it gives.'],
+    ],
+  },
+  {
+    slug: 'embedded-firmware', key: 'firmware',
+    title: 'Embedded Firmware & IoT Development: ESP32, STM32 | NodeCraft Studio',
+    desc: 'Embedded firmware for ESP32, STM32 and Arduino: sensors, motors, Wi-Fi, BLE and LTE, plus board bring-up, debugging and IoT dashboards.',
+    h1: 'Embedded firmware and IoT development',
+    lede: 'We write the code that runs on your board, connect it to sensors, motors and radios, and get the data to a phone or dashboard.',
+    intro: [
+      'Firmware is where a board comes alive, and where most prototypes get stuck. We bring up new boards, write drivers for sensors and actuators, and connect devices over Wi-Fi, Bluetooth Low Energy, LTE or 2.4 GHz radio.',
+      'Because we also design PCBs, we can read your schematic and find the problems that sit between hardware and software.',
+    ],
+    builds: [
+      ['ESP32 firmware', 'ESP32, ESP32-S3 and ESP32-C3 projects with Wi-Fi, BLE, web dashboards and over-the-air updates.'],
+      ['STM32 firmware', 'STM32 projects with timers, PWM, ADC, UART, I2C, SPI and CAN, bare-metal or with FreeRTOS.'],
+      ['Motor and relay control', 'Stepper, servo and DC motor control, and safe switching of relays and loads.'],
+      ['Connected devices', 'Sensor nodes, remote monitoring and control systems that report to an app or dashboard.'],
+      ['Bring-up and debugging', 'First power-on of a new board, fixing boards that do not boot, and tracking down intermittent faults.'],
+    ],
+    get: ['Source code with comments', 'Build and flashing instructions', 'Wiring or pin map', 'Test notes showing what was checked', 'Help with the first build on your side'],
+    faq: [
+      ['Which microcontrollers do you work with?', 'Mostly ESP32 and STM32, and Arduino boards. Ask about others.'],
+      ['Can you write firmware for a board you did not design?', 'Yes. Send the schematic and tell us what the board should do.'],
+      ['Do I need to send you hardware?', 'Not always. Much of the work can be done remotely with your schematic and a board on your side. We tell you early if we need one here.'],
+      ['Can you also build the app or dashboard?', 'For simple dashboards and web interfaces, yes. We tell you up front if your app needs a specialist.'],
+    ],
+  },
+  {
+    slug: 'ai-ansys-cad', key: 'ai',
+    title: 'AI, Ansys Maxwell & Engineering CAD Services | NodeCraft Studio',
+    desc: 'Deep learning for vision and energy data, Ansys Maxwell motor simulation, and engineering CAD, by electrical engineers who also design the hardware.',
+    h1: 'AI, Ansys and engineering CAD',
+    lede: 'Trained models for images and energy data, electromagnetic simulation in Ansys Maxwell, and the drawings that hold a product together.',
+    intro: [
+      'Some projects need more than a board or a Simulink model. We train deep learning models in Python for image and sensor data, run Ansys Maxwell simulations of motors and magnetic parts, and prepare CAD drawings.',
+      'Because we are electrical engineers first, we connect these results back to the hardware: what the model needs from the sensor, or what the simulation means for the motor design.',
+    ],
+    builds: [
+      ['Computer vision', 'Image segmentation and detection with networks such as U-Net and YOLO, including satellite images.'],
+      ['Energy and sensor data', 'Models and tools that turn measured or public data into answers, such as wind speed at any height.'],
+      ['Ansys Maxwell', 'Motor and magnetic simulations, including checking and fixing torque results.'],
+      ['Engineering CAD', 'Mechanical drawings and 3D models for enclosures and assemblies.'],
+    ],
+    get: ['Trained model or simulation files', 'Code and the steps to run it', 'Results with plots', 'A short report of what was found'],
+    faq: [
+      ['Which AI tools do you use?', 'Python with common deep learning libraries, and Google Earth Engine for satellite data.'],
+      ['Can you simulate my motor in Ansys Maxwell?', 'Yes. Send the geometry or the existing project and what you want to learn from it.'],
+      ['Can you put a trained model on a microcontroller?', 'For small models, often yes. We check the memory and speed limits with you first.'],
+    ],
+  },
 ];

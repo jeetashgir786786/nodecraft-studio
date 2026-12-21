@@ -260,3 +260,28 @@ aside dl div{display:grid;grid-template-columns:9.5em 1fr;gap:14px;padding:11px 
  .scope dl div{padding:10px 12px}aside dl div{grid-template-columns:8em 1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.run{animation:none;flex-wrap:wrap;width:auto}.run ul{flex-wrap:wrap}.run ul+ul{display:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* service pages */
+.svpage .ph h1{max-width:17em}
+.svpage .acts{margin-top:28px}
+.story>p{font-size:1.15rem;max-width:62ch;margin-bottom:18px}
+.builds{display:grid;gap:0;margin-top:6px}
+.builds div{display:grid;grid-template-columns:minmax(150px,13em) 1fr;gap:6px 26px;padding:16px 0;border-bottom:1.5px solid var(--line)}
+.builds div:first-child{border-top:4px solid var(--c)}
+.builds dt{font-weight:700;color:var(--ink);font-size:1.05rem}
+.builds dd{font-weight:400;color:var(--soft)}
+aside h2,.related h2,.svfaq h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:18px}
+.get{display:grid;gap:10px}
+.get li{display:flex;gap:12px;align-items:baseline;font-weight:550}
+.get li::before{content:"";width:11px;height:11px;flex:none;border:3px solid var(--c);border-radius:50%;transform:translateY(1px)}
+.related{padding-bottom:clamp(60px,8vw,110px)}
+.related .grid .card{grid-column:span 4}
+.svfaq{padding-bottom:clamp(70px,9vw,120px);max-width:1000px}
+.svfaq .qs details:first-child{border-top:2px solid var(--line)}
+.svlink{margin:-8px 0 22px;font-weight:600}
+.svlink a,.pane .more+.more{text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--c)}
+.pane .more{display:block;width:fit-content}
+.pane .more+.more{margin-top:8px;font-weight:500}
+.foot nav.links a{color:#fff}
+@media(max-width:960px){.related .grid .card{grid-column:span 6}.builds div{grid-template-columns:1fr}}
+@media(max-width:620px){.related .grid .card{grid-column:span 12}}
